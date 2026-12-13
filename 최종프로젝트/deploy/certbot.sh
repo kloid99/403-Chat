@@ -6,7 +6,7 @@
 # 인증서는 /srv/saebom/certs (= 컨테이너 /etc/letsencrypt), 확인 파일은 /srv/saebom/certbot-www
 set -euo pipefail
 
-DOMAIN="${SITE_DOMAIN:-403.p-e.kr}"
+DOMAIN="${SITE_DOMAIN:-403.o-r.kr}"
 export SAEBOM_HOME="${SAEBOM_HOME:-/srv/saebom}"
 REPO="${REPO_DIR:-$HOME/likelion-AI-4team}"
 COMPOSE=(docker compose -f "$REPO/최종프로젝트/deploy/docker-compose.yml")

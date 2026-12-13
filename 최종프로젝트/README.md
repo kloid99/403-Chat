@@ -54,7 +54,7 @@ flowchart LR
 - 사용자 확인(로그인·역할·직원 연결)은 **스프링이 요청마다 DB 에서 읽어** `{emp_id, team, role}` 을 만들고, AI 서버는 그 값으로 권한을 판단합니다. 화면이 역할을 끼워 보내도 무시합니다.
 - AI 서버의 `/internal/*` 는 스프링만 부를 수 있습니다 (`X-Service-Key` 헤더).
 - 임베딩 모델(KURE-v1)·받아쓰기 모델(Whisper)·화자 목소리 모델(WavLM)은 AI 서버 안에서 돌기 때문에 **외부로 나가는 건 LLM 호출뿐**이고, 그것도 가명처리된 글만 보냅니다. 녹음 파일은 받아쓴 뒤 버리고 어디에도 저장하지 않습니다.
-- **배포**: EC2 한 대(m7i.xlarge)에 Docker 로 4개(Nginx·Spring·AI·DB), 주소 **https://403.p-e.kr**. main 에 올라오면 GitHub Actions 가 자동 배포합니다 ([14-3-1](#14-3-1-서버-배포-ec2--github-actions)).
+- **배포**: EC2 한 대(m7i.xlarge)에 Docker 로 4개(Nginx·Spring·AI·DB), 주소 **https://403.o-r.kr**. main 에 올라오면 GitHub Actions 가 자동 배포합니다 ([14-3-1](#14-3-1-서버-배포-ec2--github-actions)).
 
 ---
 
@@ -709,7 +709,7 @@ VS Code 에서는 `Ctrl+Shift+P` → **Tasks: Run Task** → **사공삼: 전체
 
 ### 14-3-1. 서버 배포 (EC2 + GitHub Actions)
 
-- 주소 **https://403.p-e.kr** (무료 도메인 A 레코드 → 고정 IP, Let's Encrypt 인증서, 매일 자동 갱신)
+- 주소 **https://403.o-r.kr** (무료 도메인 A 레코드 → 고정 IP, Let's Encrypt 인증서, 매일 자동 갱신)
 - main 에 `최종프로젝트/AI|Backend|Frontend|infra|deploy` 가 바뀌어 올라오면 GitHub Actions 가 SSH 로 서버의 `deploy/deploy.sh` 를 실행해 Docker 로 다시 빌드·실행합니다. Actions 탭에서 손으로도 돌릴 수 있습니다
 - 서버 한 대(m7i.xlarge, 미국 오하이오)에 web(Nginx :80·:443)·backend·ai·db 4개. 밖에 여는 포트는 80·443 뿐이고 DB 는 서버 안에서만
 - 비밀값·데이터(금융상품 색인·이름 보태기 모델)는 저장소 밖 `/srv/saebom` 에 둡니다

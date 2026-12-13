@@ -73,7 +73,7 @@ services:
     build: ../Frontend
     environment:
       # 이 도메인의 인증서가 /srv/saebom/certs 에 있으면 https, 없으면 http 만 (deploy/certbot.sh)
-      SITE_DOMAIN: ${SITE_DOMAIN:-403.p-e.kr}
+      SITE_DOMAIN: ${SITE_DOMAIN:-403.o-r.kr}
     ports:
       - "80:80"
       - "443:443"
