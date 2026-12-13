@@ -1,6 +1,6 @@
 # 실전 1 — 개인정보 탐지 방식 비교
 
-작업 과정과 모든 결과는 [worklog.md](worklog.md)에 있어요. 이 문서는 폴더 안내와 자주 쓰는 명령만 담아요.
+결과와 판단 근거는 [report/](report/) 보고서에 있어요. 이 문서는 폴더 안내와 자주 쓰는 명령만 담아요. (본문의 "worklog N장"은 로컬 작업 기록을 가리키며, 작업 기록은 저장소에 올리지 않았어요.)
 
 ## 폴더 구성
 
@@ -18,9 +18,8 @@
 │   ├── 8_Holdout_개선_내역             ⑧   개선 전후 + dev·test 재확인
 │   └── 9_부록_개선_과정과_데이터_사용_기록
 │       PDF 다시 만들기: python -X utf8 tools/build_report.py (PowerShell에서 실행)
-├── presentation/           발표 자료 (발표자료.html 원본 → 발표자료.pdf, 16:9 12장)
+├── presentation/           발표 자료 (발표자료.html 원본 → 발표자료.pdf, 16:9 12장, git 제외)
 │       PDF 다시 만들기: python -X utf8 tools/build_slides.py (PowerShell에서 실행)
-├── worklog.md              작업 기록 (결과·판단 근거 전부)
 ├── run_detect.py           탐지기 실행 → preds/ 에 예측 파일 저장
 ├── run_compare.py          채점기 (멘토 제공 holdout 버전, 수정하지 않음)
 ├── make_union.py           두 탐지기 결과 합치기 (합집합)

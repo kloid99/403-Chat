@@ -71,8 +71,6 @@ PostgreSQL 16 + pgvector 하나에 스키마 4개를 두고, **스키마마다 �
 | `lawrag` | law_reader (읽기만) | `laws`, `articles`, `chunks`, `article_links` 등 | 법령 RAG — 덤프로 넣음 |
 | `interp` | interp_reader (읽기만) | `cases`, `case_groups`, `chunks`, `exmnt_*`, 인용 조문·개정 이력 | 비조치의견서 RAG — `scripts/load_noaction.py` |
 
-전체 ERD(우리 스키마 + 공개 RAG 3개)는 [ERD.md](ERD.md) 에 있습니다.
-
 - `rag.chunks`: `masked_text`, `tokens text[]`(GIN 색인), `embedding vector(1024)`(HNSW), `owner_emp_id`·`team`·`visibility`(public/team/restricted, 기본 restricted)
 - 직원 이름은 개인정보라 `vault.employees` 에만 있고, `rag.employees` 에는 `emp_id`·팀·직급·역할만 있습니다.
 - DB 는 두 개를 띄웁니다: **개발 DB**(포트 5434, 화면 테스트) / **채점 DB**(포트 5435, 무인 파이프라인). 같은 compose 파일을 `CONTAINER_NAME`·`DB_PORT` 만 바꿔 씁니다.
@@ -143,7 +141,7 @@ flowchart LR
 - 비밀키 `HMAC_KEY` 는 `.env` 에만 둡니다. 키가 같으면 실전 2 와 같은 토큰이 나옵니다.
 
 ### 4-2. 사람 잇기 `person_resolve.py`
-같은 이름의 언급을 누구로 볼지 단서로 정합니다. 단계별 규칙과 실제 예는 [docs/사람_잇기.md](docs/사람_잇기.md) 에 자세히 있습니다.
+같은 이름의 언급을 누구로 볼지 단서로 정합니다.
 
 | 단서 | 예 |
 |---|---|
@@ -360,7 +358,7 @@ flowchart TD
 - 청크마다 **근거 화면 글**(`display`)을 따로 둡니다: 원문 PDF 처럼 줄바꿈을 잇고, 설명서의 '구분 | 내용' 틀은 2칸 표, 표는 병합 칸이 있는 HTML 표. 검색·LLM 이 읽는 글(`embed_text`)은 그대로라 검색 결과는 바뀌지 않습니다
 - 근거 칸은 금융상품 근거(`PRD-`)일 때만 HTML 표를 그립니다. 표·행·칸 태그와 병합 숫자만 남기고 나머지는 버립니다 (`AnswerMarkdown`, innerHTML 안 씀)
 - 청크 원문은 git 에 없어 담당자에게 받고, 바꾼 뒤 `scripts/build_product_vectors.py` 로 벡터를 다시 만듭니다. 공통 조항 번호(`meta/document_clause.csv`)는 같은 때 만든 청크와 짝입니다. 순서는 [AI/product_build/README.md](AI/product_build/README.md)
-데이터가 없는 RAG 는 도구로 등록하지 않아, 에이전트가 "준비 중"으로 안내합니다. 아직 없는 RAG 는 60초마다 다시 확인해서, DB 가 AI 서버보다 늦게 켜져도 저절로 붙습니다. 서버를 켤 때 공개 RAG 색인도 미리 읽어 첫 질문이 빠릅니다. 전체 데이터 구조는 [ERD.md](ERD.md).
+데이터가 없는 RAG 는 도구로 등록하지 않아, 에이전트가 "준비 중"으로 안내합니다. 아직 없는 RAG 는 60초마다 다시 확인해서, DB 가 AI 서버보다 늦게 켜져도 저절로 붙습니다. 서버를 켤 때 공개 RAG 색인도 미리 읽어 첫 질문이 빠릅니다.
 
 ### 8-1-2. 멀티턴
 - 질문 분류가 같은 LLM 호출에서 **이전 대화가 필요한 질문인지(followup)**도 판단합니다. 대부분의 질문은 추가 비용이 없습니다
@@ -785,7 +783,6 @@ cd 최종프로젝트/Frontend && npx tsc -p tsconfig.app.json --noEmit && npx e
 ```
 최종프로젝트/
 ├── README.md                 ← 지금 이 문서
-├── ERD.md                    전체 ERD (우리 스키마 + 공개 RAG 3개)
 ├── infra/
 │   ├── docker-compose.yml    PostgreSQL 16 + pgvector (CONTAINER_NAME·DB_PORT 로 개발/채점 DB)
 │   ├── init/                 01_schema.sh(스키마·계정·권한·테이블), 02_public_rag.sh(공개 RAG 읽기 계정)
@@ -811,7 +808,7 @@ cd 최종프로젝트/Frontend && npx tsc -p tsconfig.app.json --noEmit && npx e
 │   │   └── api/              chat, ingest, org, docs, stats, audit, public_docs 라우터
 │   ├── product_build/        금융상품 데이터 만들기: PDF → 표 재추출·글 다듬기 → 섹션 → 청크·근거 화면 글 (원문·중간 결과는 git 제외)
 │   ├── scripts/              run_pipeline(무인), load_corpus, build_org, eval_*(평가, git 제외), ft_make_data·ft_train(추가 학습), gen_synth4·5(동명이인 세트), sim_access(이상 접근 모의), load_noaction·build_product_vectors(공개 RAG 준비)
-│   ├── eval/                 에이전트 평가 질문·보고서
+│   ├── eval/                 에이전트 평가 질문·보고서 (git 제외)
 │   ├── data/public_rag/      공개 RAG 자료: 법령 덤프(LFS)·상품 목록·스키마 (원문·벡터는 git 제외)
 │   ├── tests/                단위·DB 통합 테스트
 │   ├── outputs/              결과·캐시·모델 (git 제외)
