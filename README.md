@@ -11,8 +11,7 @@
 
 <p align="center">
   <b>배포</b> <a href="https://403.o-r.kr">https://403.o-r.kr</a><br/>
-  <b>데모 계정</b> <code>demo@example.com</code> / <code>demo5599!!</code><br/>
-  평일 09:00~23:00에 접속할 수 있어요
+  <b>데모 계정</b> <code>demo@example.com</code> / <code>demo5599!!</code>
 </p>
 
 ---
